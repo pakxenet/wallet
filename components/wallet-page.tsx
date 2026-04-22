@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import pb from "@/lib/pocketbase"
+import { getTokenBalance } from "@/lib/balance"
 import WalletHeader from "@/components/wallet-header"
 import WalletBalance from "@/components/wallet-balance"
 import WalletActions from "@/components/wallet-actions"
@@ -11,6 +12,7 @@ import WalletBottomBar from "@/components/wallet-bottom-bar"
 export default function WalletPage() {
   const router = useRouter()
   const [balanceVisible, setBalanceVisible] = useState(true)
+  const [balance, setBalance] = useState("0.0000")
   const [checked, setChecked] = useState(false)
 
   useEffect(() => {
@@ -18,6 +20,8 @@ export default function WalletPage() {
       router.replace("/login")
     } else {
       setChecked(true)
+      // Fetch balance for PaySo Network (chainId: 3773) PUSD token
+      getTokenBalance(3773, "0x20c0000000000000000000000000000000000000").then(setBalance)
     }
   }, [router])
 
@@ -38,7 +42,7 @@ export default function WalletPage() {
 
         {/* Main content — fills space */}
         <main className="flex-1 flex flex-col items-center justify-center pb-28 px-6 gap-8">
-          <WalletBalance visible={balanceVisible} onToggle={() => setBalanceVisible((v) => !v)} />
+          <WalletBalance visible={balanceVisible} onToggle={() => setBalanceVisible((v) => !v)} balance={balance} />
           <WalletActions />
         </main>
 
