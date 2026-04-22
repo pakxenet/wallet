@@ -14,16 +14,19 @@ export async function getTokenBalance(chainId: number, tokenAddress: string): Pr
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        chainid,
+        chainid: chainId,
         tokenAddress,
       }),
     })
 
     if (!response.ok) {
+      const errorText = await response.text()
+      console.log("[v0] Balance API error:", response.status, errorText)
       throw new Error(`API error: ${response.statusText}`)
     }
 
     const data = (await response.json()) as { balance?: string; decimal?: number }
+    console.log("[v0] Balance API response:", data)
     const balance = data.balance || "0"
     const decimal = data.decimal || 18
 
