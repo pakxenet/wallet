@@ -49,8 +49,8 @@ export default function WalletHeader() {
           className="w-44 bg-[#141414] border-[#2a2a2a] text-[#cccccc]"
         >
           <DropdownMenuItem
-            disabled
-            className="gap-3 text-[#666] cursor-not-allowed"
+            onClick={() => router.push("/transactions")}
+            className="gap-3 text-[#ccc] cursor-pointer hover:text-white"
           >
             <ArrowLeftRight size={15} strokeWidth={1.5} />
             Transactions

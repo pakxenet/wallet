@@ -1,6 +1,7 @@
 "use client"
 
 import { Eye, EyeOff, ChevronRight, ArrowLeftRight } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 interface WalletBalanceProps {
   visible: boolean
@@ -9,6 +10,7 @@ interface WalletBalanceProps {
 }
 
 export default function WalletBalance({ visible, onToggle, balance }: WalletBalanceProps) {
+  const router = useRouter()
   const currency = "PUSD"
   const parts = balance.split(".")
   const integer = parts[0]
@@ -64,7 +66,10 @@ export default function WalletBalance({ visible, onToggle, balance }: WalletBala
       </button>
 
       {/* Transactions link */}
-      <button className="flex items-center gap-2.5 text-[#555] hover:text-[#888] transition-colors group">
+      <button
+        onClick={() => router.push("/transactions")}
+        className="flex items-center gap-2.5 text-[#555] hover:text-[#888] transition-colors group"
+      >
         <ArrowLeftRight size={18} strokeWidth={1.5} />
         <span className="text-sm tracking-wide">Transactions</span>
       </button>
