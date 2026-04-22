@@ -21,19 +21,26 @@ export async function getTokenBalance(chainId: number, tokenAddress: string): Pr
 
     if (!response.ok) {
       const errorText = await response.text()
-      console.log("[v0] Balance API error:", response.status, errorText)
       throw new Error(`API error: ${response.statusText}`)
     }
 
-    const data = (await response.json()) as { balance?: string; decimal?: number }
-    console.log("[v0] Balance API response:", data)
-    const balance = data.balance || "0"
-    const decimal = data.decimal || 18
+    const jsonData = (await response.json()) as {
+      data?: { balance?: string; decimals?: number }
+      success?: boolean
+    }
+    
+    const apiData = jsonData.data
+    if (!apiData) {
+      throw new Error("Invalid API response structure")
+    }
 
-    // Convert: balance / 10^decimal
-    const divisor = Math.pow(10, decimal)
+    const balance = apiData.balance || "0"
+    const decimals = apiData.decimals || 18
+
+    // Convert: balance / 10^decimals
+    const divisor = Math.pow(10, decimals)
     const formatted = (BigInt(balance) / BigInt(Math.floor(divisor))).toString()
-    const remainder = String(BigInt(balance) % BigInt(Math.floor(divisor))).padStart(decimal, "0")
+    const remainder = String(BigInt(balance) % BigInt(Math.floor(divisor))).padStart(decimals, "0")
 
     const integer = formatted
     const fractional = remainder.slice(0, 4).padEnd(4, "0")
