@@ -52,6 +52,7 @@ export default function TransactionList() {
         // Parse knownEvents to get amount and direction
         const event = tx.knownEvents?.[0]
         const meta = event?.meta
+        // If meta.from is user's wallet → Sent/Outgoing, otherwise → Received/Incoming
         const isOutgoing = meta?.from?.toLowerCase() === walletAddress.toLowerCase()
 
         // Get amount from parts
