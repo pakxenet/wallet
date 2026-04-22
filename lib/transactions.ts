@@ -1,26 +1,46 @@
 import pb from "@/lib/pocketbase"
 
+export interface AmountPart {
+  token: string
+  value: string
+  decimals: number
+  symbol: string
+}
+
+export interface EventPart {
+  type: "action" | "amount" | "text" | "account"
+  value: string | AmountPart
+}
+
+export interface KnownEvent {
+  type: string
+  parts: EventPart[]
+  meta: {
+    from: string
+    to: string
+  }
+}
+
 export interface Transaction {
   hash: string
+  blockNumber: string
+  timestamp: number
   from: string
   to: string
   value: string
-  blockNumber: number
-  timeStamp: string
-  input: string
-  contractAddress: string
+  status: string
   gasUsed: string
-  gasPrice: string
-  isError: string
-  txreceipt_status: string
-  functionName: string
-  methodId: string
+  effectiveGasPrice: string
+  knownEvents: KnownEvent[]
 }
 
 export interface TransactionResponse {
-  status: string
-  message: string
-  result: Transaction[]
+  transactions: Transaction[]
+  total: number
+  offset: number
+  limit: number
+  hasMore: boolean
+  error: string | null
 }
 
 export async function getTransactionHistory(walletAddress?: string): Promise<TransactionResponse> {
@@ -28,7 +48,7 @@ export async function getTransactionHistory(walletAddress?: string): Promise<Tra
     // Get wallet address from localStorage or PocketBase if not provided
     const address =
       walletAddress ||
-      localStorage.getItem("paysonow_wallet") ||
+      (typeof window !== "undefined" ? localStorage.getItem("paysonow_wallet") : null) ||
       (pb.authStore.model as Record<string, unknown>)?.wallet
 
     if (!address) {
@@ -48,6 +68,6 @@ export async function getTransactionHistory(walletAddress?: string): Promise<Tra
     return await response.json()
   } catch (error) {
     console.error("[v0] Failed to fetch transactions:", error)
-    return { status: "0", message: "Error", result: [] }
+    return { transactions: [], total: 0, offset: 0, limit: 10, hasMore: false, error: "Failed to load" }
   }
 }

@@ -2,20 +2,24 @@
 
 import { useState, useEffect } from "react"
 import { ArrowUpRight, ArrowDownLeft, ExternalLink, Loader2 } from "lucide-react"
-import { getTransactionHistory, type Transaction } from "@/lib/transactions"
+import { getTransactionHistory, type Transaction, type AmountPart } from "@/lib/transactions"
 
 export default function TransactionList() {
   const [transactions, setTransactions] = useState<Transaction[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [walletAddress, setWalletAddress] = useState("")
 
   useEffect(() => {
+    const address = localStorage.getItem("paysonow_wallet") || ""
+    setWalletAddress(address)
+
     async function fetchTx() {
       try {
         setLoading(true)
         setError(null)
         const data = await getTransactionHistory()
-        setTransactions(data.result || [])
+        setTransactions(data.transactions || [])
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load transactions")
       } finally {
@@ -42,17 +46,44 @@ export default function TransactionList() {
     return <div className="text-center py-8 text-[#666] text-sm">No transactions yet</div>
   }
 
-  const walletAddress = (typeof window !== "undefined" && localStorage.getItem("paysonow_wallet")) || ""
-
   return (
     <div className="space-y-3 w-full">
       {transactions.map((tx) => {
-        const isOutgoing = tx.from.toLowerCase() === walletAddress.toLowerCase()
-        const amount = (BigInt(tx.value) / BigInt(1e15)).toString()
-        const shortHash = `${tx.hash.slice(0, 6)}...${tx.hash.slice(-4)}`
-        const shortAddress = `${(isOutgoing ? tx.to : tx.from).slice(0, 6)}...${(isOutgoing ? tx.to : tx.from).slice(-4)}`
-        const date = new Date(parseInt(tx.timeStamp) * 1000)
-        const timeStr = date.toLocaleDateString("en-US", { month: "short", day: "numeric" })
+        // Parse knownEvents to get amount and direction
+        const event = tx.knownEvents?.[0]
+        const meta = event?.meta
+        const isOutgoing = meta?.from?.toLowerCase() === walletAddress.toLowerCase()
+
+        // Get amount from parts
+        let amount = "0"
+        let symbol = "PUSD"
+        if (event?.parts) {
+          const amountPart = event.parts.find((p) => p.type === "amount")
+          if (amountPart && typeof amountPart.value === "object") {
+            const amountData = amountPart.value as AmountPart
+            const rawValue = BigInt(amountData.value)
+            const divisor = BigInt(Math.pow(10, amountData.decimals))
+            const intPart = rawValue / divisor
+            const decPart = rawValue % divisor
+            amount = `${intPart}.${decPart.toString().padStart(amountData.decimals, "0").slice(0, 4)}`
+            symbol = amountData.symbol
+          }
+        }
+
+        // Get counterparty address
+        const counterparty = isOutgoing ? meta?.to : meta?.from
+        const shortAddress = counterparty
+          ? `${counterparty.slice(0, 6)}...${counterparty.slice(-4)}`
+          : "Unknown"
+
+        // Format timestamp
+        const date = new Date(tx.timestamp * 1000)
+        const timeStr = date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
 
         return (
           <div
@@ -63,9 +94,7 @@ export default function TransactionList() {
             <div className="flex items-center gap-3 min-w-0 flex-1">
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  isOutgoing
-                    ? "bg-red-500/20"
-                    : "bg-green-500/20"
+                  isOutgoing ? "bg-red-500/20" : "bg-green-500/20"
                 }`}
               >
                 {isOutgoing ? (
@@ -84,20 +113,21 @@ export default function TransactionList() {
             </div>
 
             {/* Right: Amount + Link */}
-            <div className="flex items-center gap-2 ml-2 flex-shrink-0">
+            <div className="flex items-center gap-3 ml-2 flex-shrink-0">
               <div className="text-right">
                 <div className={`text-sm font-semibold ${isOutgoing ? "text-red-400" : "text-green-400"}`}>
-                  {isOutgoing ? "-" : "+"}{amount} PUSD
+                  {isOutgoing ? "-" : "+"}
+                  {amount} {symbol}
                 </div>
-                <a
-                  href={`https://exp.paysonow.com/tx/${tx.hash}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#666] hover:text-[#999] transition-colors"
-                >
-                  <ExternalLink size={14} />
-                </a>
               </div>
+              <a
+                href={`https://exp.paysonow.com/tx/${tx.hash}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#666] hover:text-[#999] transition-colors"
+              >
+                <ExternalLink size={14} />
+              </a>
             </div>
           </div>
         )
