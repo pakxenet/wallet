@@ -94,9 +94,9 @@ function LoginForm() {
           ? "Sign in with your email"
           : `Enter the 8-digit code sent to ${email}`
       }
-    >
-      {step === "email" ? (
-        <form onSubmit={handleEmailSubmit} className="flex flex-col gap-6">
+      showTabs={step === "email"}
+      emailForm={step === "email" ? (
+        <form onSubmit={handleEmailSubmit} className="flex flex-col gap-6 mt-8">
           {/* Email input */}
           <div className="relative">
             <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#555]">
@@ -141,7 +141,9 @@ function LoginForm() {
             </Link>
           </p>
         </form>
-      ) : (
+      ) : null}
+    >
+      {step === "otp" && (
         <form onSubmit={handleOTPSubmit} className="flex flex-col gap-6">
           {/* Back button */}
           <button

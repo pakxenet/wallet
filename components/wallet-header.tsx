@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { AlignRight, ArrowLeftRight, Settings, LogOut } from "lucide-react"
+import { AlignRight, ArrowLeftRight, Settings, LogOut, Info } from "lucide-react"
 import pb from "@/lib/pocketbase"
 import {
   DropdownMenu,
@@ -48,6 +48,14 @@ export default function WalletHeader() {
           align="end"
           className="w-44 bg-[#141414] border-[#2a2a2a] text-[#cccccc]"
         >
+          <DropdownMenuItem
+            onClick={() => router.push("/about")}
+            className="gap-3 text-[#ccc] cursor-pointer hover:text-white"
+          >
+            <Info size={15} strokeWidth={1.5} />
+            About
+          </DropdownMenuItem>
+          <DropdownMenuSeparator className="bg-[#2a2a2a]" />
           <DropdownMenuItem
             onClick={() => router.push("/transactions")}
             className="gap-3 text-[#ccc] cursor-pointer hover:text-white"

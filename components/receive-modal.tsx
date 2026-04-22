@@ -41,15 +41,6 @@ export default function ReceiveModal({ open, onClose }: ReceiveModalProps) {
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
       <DialogContent className="max-w-xs w-full bg-[#111] border-[#2a2a2a] text-white rounded-2xl p-0 overflow-hidden">
-        {/* Custom close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-[#555] hover:text-[#aaa] transition-colors z-10"
-          aria-label="Close"
-        >
-          <X size={20} />
-        </button>
-
         <DialogHeader className="px-6 pt-6 pb-4 border-b border-[#1f1f1f]">
           <DialogTitle className="text-base font-medium text-white text-center">
             Receive
