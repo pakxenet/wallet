@@ -54,8 +54,14 @@ function LoginForm() {
     setLoading(true)
 
     try {
-      await pb.collection("users").authWithOTP(otpId, otp)
-      // Success - redirect to wallet
+      const authData = await pb.collection("users").authWithOTP(otpId, otp)
+      // Store wallet address for use in Receive button
+      const walletAddress = (authData.record as Record<string, unknown>)?.wallet as string | undefined
+      if (walletAddress) {
+        localStorage.setItem("paysonow_wallet", walletAddress)
+      } else {
+        localStorage.removeItem("paysonow_wallet")
+      }
       router.push("/")
     } catch (err: unknown) {
       const pbError = err as { response?: { message?: string } }
