@@ -1,13 +1,33 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import pb from "@/lib/pocketbase"
 import WalletHeader from "@/components/wallet-header"
 import WalletBalance from "@/components/wallet-balance"
 import WalletActions from "@/components/wallet-actions"
 import WalletBottomBar from "@/components/wallet-bottom-bar"
 
 export default function WalletPage() {
+  const router = useRouter()
   const [balanceVisible, setBalanceVisible] = useState(true)
+  const [checked, setChecked] = useState(false)
+
+  useEffect(() => {
+    if (!pb.authStore.isValid) {
+      router.replace("/login")
+    } else {
+      setChecked(true)
+    }
+  }, [router])
+
+  if (!checked) {
+    return (
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-[#1a9c8a] border-t-transparent animate-spin" />
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center">
