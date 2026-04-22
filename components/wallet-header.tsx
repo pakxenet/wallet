@@ -56,8 +56,8 @@ export default function WalletHeader() {
             Transactions
           </DropdownMenuItem>
           <DropdownMenuItem
-            disabled
-            className="gap-3 text-[#666] cursor-not-allowed"
+            onClick={() => router.push("/settings")}
+            className="gap-3 text-[#ccc] cursor-pointer hover:text-white"
           >
             <Settings size={15} strokeWidth={1.5} />
             Settings
