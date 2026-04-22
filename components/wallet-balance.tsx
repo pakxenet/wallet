@@ -54,7 +54,7 @@ export default function WalletBalance({ visible, onToggle, balance }: WalletBala
       </div>
 
       {/* Portfolio pill button */}
-      <button className="flex items-center gap-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#2a2a2a] rounded-full px-5 py-3 transition-colors group">
+      <button onClick={() => router.push("/portfolio")} className="flex items-center gap-3 bg-[#1a1a1a] hover:bg-[#222] border border-[#2a2a2a] rounded-full px-5 py-3 transition-colors group">
         {/* PaysoNow icon mark */}
         <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#5ec9d0] to-[#3a7abd] flex items-center justify-center flex-shrink-0">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
