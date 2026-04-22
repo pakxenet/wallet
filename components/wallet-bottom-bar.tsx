@@ -3,9 +3,11 @@
 import { useState } from "react"
 import { Download, Send } from "lucide-react"
 import ReceiveModal from "@/components/receive-modal"
+import SendModal from "@/components/send-modal"
 
 export default function WalletBottomBar() {
   const [receiveOpen, setReceiveOpen] = useState(false)
+  const [sendOpen, setSendOpen] = useState(false)
 
   return (
     <>
@@ -29,7 +31,10 @@ export default function WalletBottomBar() {
           <div className="w-px h-8 bg-[#2a2a2a]" />
 
           {/* Send */}
-          <button className="flex flex-col items-center gap-1.5 group">
+          <button
+            onClick={() => setSendOpen(true)}
+            className="flex flex-col items-center gap-1.5 group"
+          >
             <div className="w-10 h-10 flex items-center justify-center rounded-full bg-[#1f1f1f] group-hover:bg-[#2a2a2a] border border-[#333] transition-colors">
               <Send size={18} strokeWidth={1.5} className="text-[#aaa] group-hover:text-white transition-colors" />
             </div>
@@ -41,6 +46,7 @@ export default function WalletBottomBar() {
       </div>
 
       <ReceiveModal open={receiveOpen} onClose={() => setReceiveOpen(false)} />
+      <SendModal open={sendOpen} onClose={() => setSendOpen(false)} />
     </>
   )
 }
