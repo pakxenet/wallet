@@ -14,7 +14,7 @@ export async function getTokenBalance(chainId: number, tokenAddress: string): Pr
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        chainId,
+        chainid,
         tokenAddress,
       }),
     })
