@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "pages:build": "pnpm build",
     "pages:dev": "wrangler pages dev out",
-    "pages:deploy": "pnpm build && wrangler pages deploy out"
+    "pages:deploy": "pnpm build && wrangler pages deploy out --project-name=wallet-payso",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",

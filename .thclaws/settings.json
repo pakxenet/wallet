@@ -1,0 +1,23 @@
+{
+  "_doc": "thClaws project settings. Every available field is listed below at its default value — change a value to override, or delete a field (or set it to null on Option fields) to inherit the global default. windowWidth/windowHeight default to a monitor-resolution-aware size picked at GUI startup (1760x962 on >=1920x1080 displays, 1200x800 otherwise) when left null. See user-manual ch10 for the field reference.",
+  "model": "gpt-4.1",
+  "permissions": "auto",
+  "maxTokens": 32000,
+  "maxIterations": 50,
+  "thinkingBudget": 10000,
+  "searchEngine": "auto",
+  "planContextStrategy": "compact",
+  "skillsListingStrategy": "full",
+  "teamEnabled": false,
+  "showRawResponse": false,
+  "allowedTools": null,
+  "disallowedTools": null,
+  "windowWidth": null,
+  "windowHeight": null,
+  "guiScale": null,
+  "extract_save_skill_models": null,
+  "translator_subagent_model": null,
+  "claude_md_compat": false,
+  "openrouterFreeOnly": false,
+  "kms": { "active": [] }
+}
