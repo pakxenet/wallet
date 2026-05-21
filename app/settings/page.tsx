@@ -54,7 +54,7 @@ export default function SettingsPage() {
 
     setLoading(true)
     try {
-      const response = await fetch("https://wallet.paysonow.com/api/v2/change-pin", {
+      const response = await fetch("https://id.paysonow.com/api/v2/change-pin", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${pb.authStore.token}`,

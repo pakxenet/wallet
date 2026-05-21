@@ -7,7 +7,7 @@ export async function getTokenBalance(chainId: number, tokenAddress: string): Pr
       throw new Error("Not authenticated")
     }
 
-    const response = await fetch("https://wallet.paysonow.com/api/v2/balance-token", {
+    const response = await fetch("https://id.paysonow.com/api/v2/balance-token", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,

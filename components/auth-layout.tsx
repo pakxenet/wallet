@@ -127,7 +127,7 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                       {/* Instruction text */}
                       <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg p-4">
                         <p className="text-teal-400 text-xs font-mono leading-relaxed">
-                          Read https://paysonow.com/skill.md and follow the instructions to join PaysoNow
+                          Read https://wallet.paysonow.com/skill.md and follow the instructions to join PaysoNow
                         </p>
                       </div>
 
@@ -167,6 +167,9 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                 {/* Human Tab */}
                 <TabsContent value="human" className="mt-6">
                   <div className="flex flex-col gap-4">
+                    {/* Login Form - Only show in Human tab */}
+                    {emailForm}
+
                     {/* Blockchain Info */}
                     <div className="bg-[#111] border border-[#2a2a2a] rounded-xl p-4">
                       <div className="flex flex-col gap-3">
@@ -355,9 +358,6 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                       </div>
                     </div>
                     </div>
-
-                    {/* Login Form - Only show in Human tab */}
-                    {emailForm}
                   </div>
                 </TabsContent>
               </Tabs>

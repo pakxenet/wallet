@@ -1,6 +1,6 @@
 import PocketBase from "pocketbase"
 
-const pb = new PocketBase("https://wallet.paysonow.com")
+const pb = new PocketBase("https://id.paysonow.com")
 
 // Load auth state from cookie on client side and persist changes
 if (typeof window !== "undefined") {

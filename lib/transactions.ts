@@ -55,11 +55,16 @@ export async function getTransactionHistory(walletAddress?: string): Promise<Tra
       throw new Error("No wallet address found")
     }
 
-    const response = await fetch("/api/transactions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ walletAddress: address }),
-    })
+    // Fetch directly from external API
+    const response = await fetch(
+      `https://exp.paysonow.com/api/address/history/${address}?include=all`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+      }
+    )
 
     if (!response.ok) {
       throw new Error(`API error: ${response.statusText}`)

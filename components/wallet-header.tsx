@@ -23,7 +23,10 @@ export default function WalletHeader() {
   return (
     <header className="flex items-center justify-between px-5 pt-6 pb-4">
       {/* Logo */}
-      <div className="flex items-center gap-2">
+      <div 
+        className="flex items-center gap-2 cursor-pointer" 
+        onClick={() => router.push("/")}
+      >
         <Image
           src="/logo.svg"
           alt="PaysoNow"
