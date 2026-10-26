@@ -29,7 +29,7 @@ export default function WalletHeader() {
       >
         <Image
           src="/logo.svg"
-          alt="PaysoNow"
+          alt="PakXe"
           width={140}
           height={36}
           className="h-9 w-auto"

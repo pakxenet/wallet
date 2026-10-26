@@ -48,7 +48,7 @@ export async function getTransactionHistory(walletAddress?: string): Promise<Tra
     // Get wallet address from localStorage or PocketBase if not provided
     const address =
       walletAddress ||
-      (typeof window !== "undefined" ? localStorage.getItem("paysonow_wallet") : null) ||
+      (typeof window !== "undefined" ? localStorage.getItem("pakxe_wallet") : null) ||
       (pb.authStore.model as Record<string, unknown>)?.wallet
 
     if (!address) {
@@ -57,7 +57,7 @@ export async function getTransactionHistory(walletAddress?: string): Promise<Tra
 
     // Fetch directly from external API
     const response = await fetch(
-      `https://exp.paysonow.com/api/address/history/${address}?include=all`,
+      `https://exp.pakxe.net/api/address/history/${address}?include=all`,
       {
         method: "GET",
         headers: {

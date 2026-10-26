@@ -20,7 +20,7 @@ export default function WalletPage() {
       router.replace("/login")
     } else {
       setChecked(true)
-      // Fetch balance for PaySo Network (chainId: 3773) PUSD token
+      // Fetch balance for PakXe Network (chainId: 3773) PUSD token
       getTokenBalance(3773, "0x20c0000000000000000000000000000000000000").then(setBalance)
     }
   }, [router])

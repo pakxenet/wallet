@@ -1,5 +1,5 @@
 {
-  "name": "my-project",
+  "name": "pakxe-wallet",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "pages:build": "pnpm build",
     "pages:dev": "wrangler pages dev out",
-    "pages:deploy": "pnpm build && wrangler pages deploy out --project-name=wallet-payso",
+    "pages:deploy": "pnpm build && wrangler pages deploy out --project-name=wallet-pakxe",
     "worker:dev": "wrangler dev",
     "worker:deploy": "pnpm build && wrangler deploy"
   },

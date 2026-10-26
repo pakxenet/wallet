@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import Image from "next/image"
 import { ArrowLeft, RefreshCw } from "lucide-react"
 import pb from "@/lib/pocketbase"
-import { getPaysoTokens, type Token } from "@/lib/tokenlist"
+import { getPakxeTokens, type Token } from "@/lib/tokenlist"
 import { getTokenBalance } from "@/lib/balance"
 import WalletHeader from "@/components/wallet-header"
 
@@ -22,7 +22,7 @@ export default function PortfolioPage() {
 
   async function loadTokens() {
     setLoading(true)
-    const list = await getPaysoTokens()
+    const list = await getPakxeTokens()
 
     // Initialize with loading state
     const withLoading: TokenWithBalance[] = list.map((t) => ({
@@ -94,7 +94,7 @@ export default function PortfolioPage() {
         <div className="px-5 mb-4">
           <span className="inline-flex items-center gap-1.5 bg-[#1a1a1a] border border-[#2a2a2a] rounded-full px-3 py-1 text-xs text-[#666] tracking-wide">
             <span className="w-1.5 h-1.5 rounded-full bg-[#5ec9b0]" />
-            PaySo Network · Chain 3773
+            PakXe Network · Chain 3773
           </span>
         </div>
 
@@ -109,14 +109,17 @@ export default function PortfolioPage() {
                 />
               ))}
             </div>
-          ) : tokens.length === 0 ? (
+          ) : tokens.filter((t) => parseFloat(t.balance) > 0).length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 gap-3">
               <span className="text-[#333] text-4xl">◎</span>
-              <p className="text-[#444] text-sm">No tokens found on PaySo Network</p>
+              <p className="text-[#444] text-sm">No tokens with balance found</p>
+              <p className="text-[#333] text-xs">Fund your wallet to see your portfolio</p>
             </div>
           ) : (
             <div className="flex flex-col gap-3">
-              {tokens.map((token) => {
+              {tokens
+                .filter((t) => parseFloat(t.balance) > 0)
+                .map((token) => {
                 const parts = token.balance.split(".")
                 const integer = parts[0]
                 const fractional = parts[1] || "0000"

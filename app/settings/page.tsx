@@ -54,7 +54,7 @@ export default function SettingsPage() {
 
     setLoading(true)
     try {
-      const response = await fetch("https://id.paysonow.com/api/v2/change-pin", {
+      const response = await fetch("https://id.pakxe.net/api/v2/change-pin", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${pb.authStore.token}`,
@@ -116,7 +116,7 @@ export default function SettingsPage() {
             <div className="flex flex-col gap-1">
               <p className="text-amber-400 text-xs font-semibold uppercase tracking-wider">Important Notice</p>
               <p className="text-[#b08030] text-xs leading-relaxed">
-                After changing your PIN, your wallet becomes <span className="text-amber-300 font-semibold">non-custodial</span> — PaysoNow will no longer store your PIN. You must enter your PIN for every transaction. If you lose your PIN, transactions will not be possible.
+                After changing your PIN, your wallet becomes <span className="text-amber-300 font-semibold">non-custodial</span> — PakXe will no longer store your PIN. You must enter your PIN for every transaction. If you lose your PIN, transactions will not be possible.
               </p>
             </div>
           </div>

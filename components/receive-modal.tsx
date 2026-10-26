@@ -21,7 +21,7 @@ export default function ReceiveModal({ open, onClose }: ReceiveModalProps) {
 
   useEffect(() => {
     if (open) {
-      const stored = localStorage.getItem("paysonow_wallet") ?? ""
+      const stored = localStorage.getItem("pakxe_wallet") ?? ""
       setWallet(stored)
     }
   }, [open])

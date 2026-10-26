@@ -12,7 +12,7 @@ interface TokenList {
   tokens: Token[]
 }
 
-const CACHE_KEY = "paysonow_tokenlist"
+const CACHE_KEY = "pakxe_tokenlist"
 
 export function saveTokenCache(tokens: Token[]): void {
   if (typeof window === "undefined") return
@@ -30,7 +30,7 @@ export function getTokenCache(): Token[] {
   }
 }
 
-export async function getPaysoTokens(): Promise<Token[]> {
+export async function getPakxeTokens(): Promise<Token[]> {
   try {
     const response = await fetch("https://tokenlist.tokenine.workers.dev/lists/all")
 
@@ -40,12 +40,12 @@ export async function getPaysoTokens(): Promise<Token[]> {
 
     const lists = (await response.json()) as TokenList[]
 
-    // Find the PaysoNow list
-    const paysoList = lists.find((list) => list.name === "PaysoNow")
-    if (!paysoList) return []
+    // Find the PakXe list (API still uses legacy name "PaysoNow")
+    const pakxeList = lists.find((list) => list.name === "PaysoNow" || list.name === "PakXe")
+    if (!pakxeList) return []
 
     // Filter tokens on chainId 3773 only
-    const tokens = paysoList.tokens.filter((token) => token.chainId === 3773)
+    const tokens = pakxeList.tokens.filter((token: Token) => token.chainId === 3773)
 
     // Save to cache
     saveTokenCache(tokens)

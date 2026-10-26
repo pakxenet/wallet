@@ -11,7 +11,7 @@ export default function TransactionList() {
   const [walletAddress, setWalletAddress] = useState("")
 
   useEffect(() => {
-    const address = localStorage.getItem("paysonow_wallet") || ""
+    const address = localStorage.getItem("pakxe_wallet") || ""
     setWalletAddress(address)
 
     async function fetchTx() {
@@ -122,7 +122,7 @@ export default function TransactionList() {
                 </div>
               </div>
               <a
-                href={`https://exp.paysonow.com/tx/${tx.hash}`}
+                href={`https://exp.pakxe.net/tx/${tx.hash}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#666] hover:text-[#999] transition-colors"

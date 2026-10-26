@@ -1,5 +1,5 @@
-// Utility function to add PaysoNow chain to Web3 wallet
-export async function addPaysoChain(): Promise<void> {
+// Utility function to add PakXe chain to Web3 wallet
+export async function addPakxeChain(): Promise<void> {
   // Check if window.ethereum exists (MetaMask or other Web3 wallet)
   if (typeof window === 'undefined' || !(window as any).ethereum) {
     throw new Error('No Web3 wallet found. Please install MetaMask or another Web3 wallet.')
@@ -14,14 +14,14 @@ export async function addPaysoChain(): Promise<void> {
       params: [
         {
           chainId: '0xebd', // 3773 in hexadecimal
-          chainName: 'PaysoNow',
+          chainName: 'PakXe',
           nativeCurrency: {
             name: 'FPUSD',
             symbol: 'FPUSD',
             decimals: 18,
           },
-          rpcUrls: ['https://rpc.paysonow.com'],
-          blockExplorerUrls: ['https://exp.paysonow.com'],
+          rpcUrls: ['https://rpc.pakxe.net'],
+          blockExplorerUrls: ['https://exp.pakxe.net'],
         },
       ],
     })
@@ -29,18 +29,18 @@ export async function addPaysoChain(): Promise<void> {
     // If the chain already exists, we can ignore the error
     if (error.code === 4902) {
       // Chain not added, try to switch to it
-      await switchToPaysoChain()
+      await switchToPakxeChain()
     } else if (error.message?.includes('already in the list')) {
       // Chain already exists, just switch to it
-      await switchToPaysoChain()
+      await switchToPakxeChain()
     } else {
       throw error
     }
   }
 }
 
-// Utility function to switch to PaysoNow chain
-export async function switchToPaysoChain(): Promise<void> {
+// Utility function to switch to PakXe chain
+export async function switchToPakxeChain(): Promise<void> {
   if (typeof window === 'undefined' || !(window as any).ethereum) {
     throw new Error('No Web3 wallet found. Please install MetaMask or another Web3 wallet.')
   }
@@ -55,7 +55,7 @@ export async function switchToPaysoChain(): Promise<void> {
   } catch (error: any) {
     // If the chain doesn't exist, add it first
     if (error.code === 4902) {
-      await addPaysoChain()
+      await addPakxeChain()
     } else {
       throw error
     }

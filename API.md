@@ -1,14 +1,14 @@
-# PaysoNow API Documentation
+# PakXe API Documentation
 
 ## Overview
 
-This document describes all external APIs used by the PaysoNow wallet application.
+This document describes all external APIs used by the PakXe wallet application.
 
 ---
 
 ## 1. PocketBase Authentication API
 
-**Base URL:** `https://id.paysonow.com`
+**Base URL:** `https://id.pakxe.net`
 
 Used for user authentication, registration, and session management via PocketBase SDK.
 
@@ -21,14 +21,14 @@ Used for user authentication, registration, and session management via PocketBas
 ### Implementation:
 ```typescript
 import PocketBase from "pocketbase"
-const pb = new PocketBase("https://id.paysonow.com")
+const pb = new PocketBase("https://id.pakxe.net")
 ```
 
 ---
 
 ## 2. Token Balance API
 
-**Endpoint:** `POST https://id.paysonow.com/api/v2/balance-token`
+**Endpoint:** `POST https://id.pakxe.net/api/v2/balance-token`
 
 Check token balance for a specific wallet address.
 
@@ -73,7 +73,7 @@ Content-Type: application/json
 
 ### Usage Example:
 ```typescript
-const response = await fetch("https://id.paysonow.com/api/v2/balance-token", {
+const response = await fetch("https://id.pakxe.net/api/v2/balance-token", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -90,7 +90,7 @@ const response = await fetch("https://id.paysonow.com/api/v2/balance-token", {
 
 ## 3. Send Token API
 
-**Endpoint:** `POST https://id.paysonow.com/api/v2/send-token`
+**Endpoint:** `POST https://id.pakxe.net/api/v2/send-token`
 
 Send/transfer tokens to another address.
 
@@ -138,7 +138,7 @@ Content-Type: application/json
 
 ### Usage Example:
 ```typescript
-const response = await fetch("https://id.paysonow.com/api/v2/send-token", {
+const response = await fetch("https://id.pakxe.net/api/v2/send-token", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${token}`,
@@ -157,7 +157,7 @@ const response = await fetch("https://id.paysonow.com/api/v2/send-token", {
 
 ## 4. Transaction History API
 
-**Endpoint:** `GET https://exp.paysonow.com/api/address/history/{walletAddress}?include=all`
+**Endpoint:** `GET https://exp.pakxe.net/api/address/history/{walletAddress}?include=all`
 
 Get transaction history for a wallet address.
 
@@ -207,7 +207,7 @@ Accept: application/json
 ### Usage Example:
 ```typescript
 const response = await fetch(
-  `https://exp.paysonow.com/api/address/history/${address}?include=all`,
+  `https://exp.pakxe.net/api/address/history/${address}?include=all`,
   {
     method: "GET",
     headers: {
@@ -241,7 +241,7 @@ Not required (public endpoint)
 ```json
 [
   {
-    "name": "PaysoNow",
+    "name": "PakXe",
     "tokens": [
       {
         "name": "PUSD",
@@ -260,14 +260,14 @@ Not required (public endpoint)
 ```typescript
 const response = await fetch("https://tokenlist.tokenine.workers.dev/lists/all")
 const lists = await response.json()
-const paysoList = lists.find((list) => list.name === "PaysoNow")
+const pakxeList = lists.find((list) => list.name === "PakXe")
 ```
 
 ---
 
 ## 6. Change PIN API
 
-**Endpoint:** `POST https://id.paysonow.com/api/v2/change-pin`
+**Endpoint:** `POST https://id.pakxe.net/api/v2/change-pin`
 
 Change user PIN/password secret key.
 
@@ -314,11 +314,11 @@ Content-Type: application/json
 
 | API | Method | Base URL | Auth Required |
 |-----|--------|----------|---------------|
-| Authentication | Various | `https://id.paysonow.com` | Yes (PocketBase SDK) |
-| Balance | POST | `https://id.paysonow.com/api/v2/balance-token` | Yes (Bearer token) |
-| Send Token | POST | `https://id.paysonow.com/api/v2/send-token` | Yes (Bearer token) |
-| Change PIN | POST | `https://id.paysonow.com/api/v2/change-pin` | Yes (Bearer token) |
-| Transactions | GET | `https://exp.paysonow.com/api/address/history/` | No |
+| Authentication | Various | `https://id.pakxe.net` | Yes (PocketBase SDK) |
+| Balance | POST | `https://id.pakxe.net/api/v2/balance-token` | Yes (Bearer token) |
+| Send Token | POST | `https://id.pakxe.net/api/v2/send-token` | Yes (Bearer token) |
+| Change PIN | POST | `https://id.pakxe.net/api/v2/change-pin` | Yes (Bearer token) |
+| Transactions | GET | `https://exp.pakxe.net/api/address/history/` | No |
 | Token List | GET | `https://tokenlist.tokenine.workers.dev/lists/all` | No |
 
 ---
@@ -326,11 +326,11 @@ Content-Type: application/json
 ## Chain Information
 
 - **Chain ID:** 3773 (0xebd)
-- **Chain Name:** PaysoNow
+- **Chain Name:** PakXe
 - **Native Currency:** FPUSD (decimals: 18)
 - **Gas Token:** PUSD (decimals: 6)
-- **RPC URL:** https://rpc.paysonow.com
-- **Explorer:** https://exp.paysonow.com
+- **RPC URL:** https://rpc.pakxe.net
+- **Explorer:** https://exp.pakxe.net
 - **PUSD Token Address:** 0x20c0000000000000000000000000000000000000
 
 ---

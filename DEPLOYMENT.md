@@ -45,12 +45,12 @@ pnpm pages:deploy          # Build + Deploy ไปยัง Cloudflare Pages
 
 ### wrangler.toml
 ```toml
-name = "wallet-payso"
+name = "wallet-pakxe"
 compatibility_date = "2024-01-01"
 pages_build_output_dir = "out"
 
 [env.production]
-name = "wallet-payso"
+name = "wallet-pakxe"
 ```
 
 ### next.config.mjs
@@ -69,10 +69,10 @@ const nextConfig = {
 
 ## 🔧 Custom Domain
 
-1. ไปที่ Cloudflare Dashboard → Pages → wallet-payso
+1. ไปที่ Cloudflare Dashboard → Pages → wallet-pakxe
 2. เลือก **Custom domains**
 3. คลิก **Set up a custom domain**
-4. เพิ่ม domain (เช่น `wallet.paysonow.com`)
+4. เพิ่ม domain (เช่น `wallet.pakxe.net`)
 5. Cloudflare จะจัดการ DNS ให้โดยอัตโนมัติ
 
 ## 🌍 Environment Variables
@@ -85,7 +85,7 @@ pnpm wrangler pages secret put MY_SECRET_KEY
 ```
 
 ### วิธีที่ 2: ผ่าน Dashboard
-1. ไปที่ Pages → wallet-payso → Settings
+1. ไปที่ Pages → wallet-pakxe → Settings
 2. เลือก **Environment variables**
 3. เพิ่ม variables สำหรับ Production/Preview
 
@@ -132,7 +132,7 @@ pnpm wrangler login
 - ✅ ไม่มี server-side code
 - ✅ API calls ทำจาก browser (client-side)
 - ✅ รองรับ PocketBase authentication
-- ✅ ใช้ external APIs (exp.paysonow.com, wallet.paysonow.com)
+- ✅ ใช้ external APIs (exp.pakxe.net, wallet.pakxe.net)
 
 ## 🔗 Useful Links
 

@@ -10,7 +10,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
 import { Mail, ArrowRight, ArrowLeft } from "lucide-react"
 import pb from "@/lib/pocketbase"
-import { getPaysoTokens } from "@/lib/tokenlist"
+import { getPakxeTokens } from "@/lib/tokenlist"
 
 function LoginForm() {
   const router = useRouter()
@@ -59,12 +59,12 @@ function LoginForm() {
       // Store wallet address for use in Receive button
       const walletAddress = (authData.record as Record<string, unknown>)?.wallet as string | undefined
       if (walletAddress) {
-        localStorage.setItem("paysonow_wallet", walletAddress)
+        localStorage.setItem("pakxe_wallet", walletAddress)
       } else {
-        localStorage.removeItem("paysonow_wallet")
+        localStorage.removeItem("pakxe_wallet")
       }
       // Pre-fetch and cache token list in background
-      getPaysoTokens()
+      getPakxeTokens()
       router.push("/")
     } catch (err: unknown) {
       const pbError = err as { response?: { message?: string } }

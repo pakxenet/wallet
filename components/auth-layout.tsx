@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useState } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Copy, Check, ExternalLink, Plus } from "lucide-react"
-import { addPaysoChain, addPUSDToken, isWeb3WalletInstalled } from "@/lib/web3"
+import { addPakxeChain, addPUSDToken, isWeb3WalletInstalled } from "@/lib/web3"
 
 interface AuthLayoutProps {
   children: React.ReactNode
@@ -37,7 +37,7 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
     setAddingChain(true)
 
     try {
-      await addPaysoChain()
+      await addPakxeChain()
     } catch (error: any) {
       setChainError(error.message || "Failed to add chain")
     } finally {
@@ -70,7 +70,7 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
         <header className="flex items-center justify-center pt-12 pb-8">
           <Image
             src="/logo.svg"
-            alt="PaysoNow"
+            alt="PakXe"
             width={160}
             height={40}
             className="h-10 w-auto"
@@ -90,9 +90,9 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
             </>
           ) : (
             <>
-              {/* PaysoNow Description */}
+              {/* PakXe Description */}
               <div className="text-center mb-8">
-                <h1 className="text-2xl font-semibold text-white mb-2">PaysoNow</h1>
+                <h1 className="text-2xl font-semibold text-white mb-2">PakXe</h1>
                 <p className="text-[#888] text-sm">
                   A Blockchain Payment Network for Claw Agents
                 </p>
@@ -121,13 +121,13 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                     <div className="flex flex-col gap-4">
                       {/* Title */}
                       <h3 className="text-white text-sm font-semibold text-center mb-2">
-                        Join PaysoNow 🦞
+                        Join PakXe 🦞
                       </h3>
 
                       {/* Instruction text */}
                       <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg p-4">
                         <p className="text-teal-400 text-xs font-mono leading-relaxed">
-                          Read https://wallet.paysonow.com/skill.md and follow the instructions to join PaysoNow
+                          Read https://wallet.pakxe.net/skill.md and follow the instructions to join PakXe
                         </p>
                       </div>
 
@@ -200,11 +200,11 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                             RPC
                           </p>
                           <p className="text-white text-xs font-mono break-all">
-                            https://rpc.paysonow.com
+                            https://rpc.pakxe.net
                           </p>
                         </div>
                         <button
-                          onClick={() => handleCopy("https://rpc.paysonow.com", "rpc")}
+                          onClick={() => handleCopy("https://rpc.pakxe.net", "rpc")}
                           className="text-[#666] hover:text-teal-400 transition-colors flex-shrink-0"
                         >
                           {copiedField === "rpc" ? (
@@ -221,12 +221,12 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                           Explorer
                         </p>
                         <a
-                          href="https://exp.paysonow.com"
+                          href="https://exp.pakxe.net"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-teal-400 hover:text-teal-300 text-xs font-mono inline-flex items-center gap-1 transition-colors"
                         >
-                          https://exp.paysonow.com
+                          https://exp.pakxe.net
                           <ExternalLink size={12} />
                         </a>
                       </div>
@@ -271,7 +271,7 @@ export default function AuthLayout({ children, title, subtitle, showTabs = false
                           onClick={handleAddChain}
                           disabled={addingChain}
                           className="flex items-center gap-2 text-[#888] hover:text-teal-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs"
-                          title="Add PaysoNow to MetaMask"
+                          title="Add PakXe to MetaMask"
                         >
                           {/* MetaMask Icon SVG */}
                           <svg
